@@ -27,7 +27,6 @@ import Header from "../../components/layout/navbar/Header.tsx";
 import { UsersRouting } from "./routes/user.routes.ts";
 import type { UserStatusType, UserType } from "./types/user.type.ts";
 import { UserService } from "./services/user.service.ts";
-import { ROUTES } from "../../routes.ts";
 import type { LoginHistory } from "./types/loginHistory.type.ts";
 import type { AddressType } from "../../types/address.type.ts";
 import ConfirmDialog from "../../components/dialog/ConfirmDialog.tsx";
@@ -126,7 +125,7 @@ export default function UserPage() {
         await UserService.deleteUser(user.idUser!);
         setBusyAction(false);
         // navigate away if you use a router
-        navigate(ROUTES.users);
+        navigate(UsersRouting.pathUsers());
     };
 
     const saveEdits = async (patch: Partial<UserType>) => {
@@ -248,15 +247,37 @@ export default function UserPage() {
 
     if (loading) {
         return (
-            <Box sx={{ p: 2 }}>
-                <Typography variant="body1">Loading user…</Typography>
+            <Box>
+                <Header
+                    past={
+                        [
+                            {label: "Users", url: UsersRouting.pathUsers()},
+                        ]
+                    }
+                    current={ "User Details" }
+                />
+
+                <Box sx={{ p: 2 }}>
+                    <Typography variant="body1">Loading user…</Typography>
+                </Box>
             </Box>
         );
     }
     if (!user) {
         return (
-            <Box sx={{ p: 2 }}>
-                <Typography color="error">User not found.</Typography>
+            <Box>
+                <Header
+                    past={
+                        [
+                            {label: "Users", url: UsersRouting.pathUsers()},
+                        ]
+                    }
+                    current={ "User Details" }
+                />
+
+                <Box sx={{ p: 2 }}>
+                    <Typography color="error">User not found.</Typography>
+                </Box>
             </Box>
         );
     }

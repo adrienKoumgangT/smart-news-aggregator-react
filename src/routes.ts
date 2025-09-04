@@ -5,6 +5,7 @@ import SettingsPage from "./apps/settings/SettingsPage.tsx";
 import { appRoutesHome, ROUTES_HOME } from "./apps/home/routes/routes.ts";
 import { appRoutesArticles, ROUTES_ARTICLES } from "./apps/article/routes/routes.ts";
 import { appRoutesUsers, ROUTES_USERS } from "./apps/user/routes/user.routes.ts";
+import {appRouteServers, ROUTES_SERVER} from "./apps/server/routes/server.routes.ts";
 
 export const ROUTES = {
     // Test
@@ -18,6 +19,7 @@ export const ROUTES = {
     ...ROUTES_NOTIFICATION,
     ...ROUTES_ARTICLES,
     ...ROUTES_USERS,
+    ...ROUTES_SERVER,
 
 
     // Functionality pages
@@ -49,6 +51,8 @@ export const appRoutes: AppRoute[] = [
     ...appRoutesArticles,
 
     ...appRoutesUsers,
+
+    ...appRouteServers,
 
 
     // Functionality pages

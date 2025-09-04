@@ -109,3 +109,9 @@ export function getDaysInMonth(month: number, year: number) {
     return days;
 }
 
+
+export function formatMillis(ms?: number) {
+    if (ms == null) return "—";
+    try { return new Date(ms).toLocaleString(); } catch { return "—"; }
+}
+

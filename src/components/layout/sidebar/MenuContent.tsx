@@ -21,10 +21,11 @@ import SettingsRoundedIcon from '@mui/icons-material/SettingsRounded';
 import InfoRoundedIcon from '@mui/icons-material/InfoRounded';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import EmailRoundedIcon from '@mui/icons-material/EmailRounded';
+import DnsOutlinedIcon from '@mui/icons-material/DnsOutlined';
+import WebStoriesOutlinedIcon from '@mui/icons-material/WebStoriesOutlined';
 import { ROUTES } from "../../../routes.ts";
 import type { MenuItem } from "./menu_item.tsx";
 import { useAuth } from "../../../context/auth/AuthContext.tsx";
-import {ROUTES_USERS} from "../../../apps/user/routes/user.routes.ts";
 
 
 const mainListItems: MenuItem[] = [
@@ -42,10 +43,18 @@ const adminListItems: MenuItem[] = [
         // to: ROUTES_USERS.users,
         to: "",
         items: [
-            { label: 'List', icon: <EngineeringOutlinedIcon />, to: ROUTES_USERS.users },
-            { label: 'Dashboard', icon: <AutoGraphOutlinedIcon />, to: ROUTES_USERS.users_dashboard },
-            { label: 'Metadata', icon: <DataArrayOutlinedIcon />, to: ROUTES_USERS.users_metadata },
+            { label: 'List', icon: <EngineeringOutlinedIcon />, to: ROUTES.users },
+            { label: 'Dashboard', icon: <AutoGraphOutlinedIcon />, to: ROUTES.users_dashboard },
+            { label: 'Metadata', icon: <DataArrayOutlinedIcon />, to: ROUTES.users_metadata },
 
+        ]
+    },
+    {
+        label: 'Server',
+        icon: <DnsOutlinedIcon />,
+        to: '',
+        items: [
+            { label: 'Events', icon: <WebStoriesOutlinedIcon />, to: ROUTES.servers_event_log },
         ]
     }
 ]

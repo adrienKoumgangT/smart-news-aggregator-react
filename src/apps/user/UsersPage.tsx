@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Box,
@@ -20,18 +20,22 @@ import AddUserDialog from "./components/AddUserDialog.tsx";
 import ConfirmDialog from "../../components/dialog/ConfirmDialog.tsx";
 import { UserService } from "./services/user.service.ts";
 import type { UserStatusType, UserType } from "./types/user.type.ts";
+import { UsersRouting } from "./routes/user.routes.ts";
 
 
 export default function UsersPage() {
     const [rows, setRows] = useState<UserType[]>([]);
     const [loading, setLoading] = useState(false);
+
     const [addOpen, setAddOpen] = useState(false);
     const [snack, setSnack] = useState<{open:boolean; msg:string; severity:'success'|'error'|'info'}>({open:false,msg:'',severity:'success'});
     const [confirm, setConfirm] = useState<{open:boolean; id?:string}>({open:false});
+
     const [statusOptions, setStatusOptions] = useState<UserStatusType[]>([]);
+
     const navigate = useNavigate();
 
-    const load = async () => {
+    const load = useCallback(async () => {
         setLoading(true);
         try {
             const [users, statuses] = await Promise.all(
@@ -45,9 +49,9 @@ export default function UsersPage() {
         } catch (e:any) {
             setSnack({open:true, msg:e.message ?? 'Load failed', severity:'error'});
         } finally { setLoading(false); }
-    }
+    }, []);
 
-    useEffect(() => { load(); }, []);
+    useEffect(() => { load(); }, [load]);
 
     const columns = useMemo<GridColDef[]>(() => ([
         { field: 'idUser', headerName: 'ID', minWidth: 140 },
@@ -115,7 +119,7 @@ export default function UsersPage() {
                     </Stack>
                 </Toolbar>
 
-                <div style={{ height: 640, width: '100%' }}>
+                <div style={{ width: '100%' }}>
                     <DataGrid
                         rows={rows}
                         getRowId={(row) => row.idUser}
@@ -123,8 +127,8 @@ export default function UsersPage() {
                         checkboxSelection
                         disableRowSelectionOnClick
                         loading={loading}
-                        hideFooterPagination
-                        onRowDoubleClick={(p) => navigate(`/users/${p.row.idUser}`)}
+                        // hideFooterPagination
+                        onRowDoubleClick={(p) => navigate(UsersRouting.pathUser(p.row.idUser))}
                     />
                 </div>
 

@@ -52,7 +52,7 @@ export default function UsersMetadataPage() {
 
             <Box sx={{ p: 2 }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-                    <Typography variant="h5">Users Metadata</Typography>
+                    <Typography variant="h5">Users Metadata ({rows.length})</Typography>
                     <Button
                         startIcon={<AddIcon />}
                         variant="contained"
@@ -62,12 +62,12 @@ export default function UsersMetadataPage() {
                     </Button>
                 </Stack>
 
-                <div style={{ height: 520 }}>
+                <div style={{ width: "100%" }}>
                     <DataGrid
                         rows={rows}
                         columns={cols}
                         hideFooterPagination
-                        onRowDoubleClick={(p)=>del(p.row.id)}
+                        onRowDoubleClick={(p)=>del(p.row.idUserStatus)}
                         getRowId={(r)=>r.idUserStatus}
                     />
                 </div>
