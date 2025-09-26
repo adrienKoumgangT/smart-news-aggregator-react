@@ -1,4 +1,4 @@
-import type { AppRoute } from "../../../types/app.route.ts";
+import type { AppRouteType } from "../../../types/app.route.type.ts";
 import ServerEventLogsPage from "../ServerEventLogsPage.tsx";
 import ServerEventLogPage from "../ServerEventLogPage.tsx";
 
@@ -19,7 +19,7 @@ export const ServersRouting = {
 }
 
 
-export const appRouteServers: AppRoute[] = [
+export const appRouteServers: AppRouteType[] = [
     {
         path: ROUTES_SERVER.servers_event_log,
         requiresAuth: true,

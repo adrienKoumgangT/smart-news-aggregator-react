@@ -32,7 +32,7 @@ const mainListItems: MenuItem[] = [
     { module: 'home',           label: 'Home',          icon: <HomeOutlinedIcon />,             to: ROUTES.home },
     { module: 'notification',   label: 'Notification',  icon: <NotificationsOutlinedIcon />,    to: ROUTES.notification },
 
-    { module: 'articles',           label: 'Articles',          icon: <NewspaperOutlinedIcon />,        to: ROUTES.articles },
+    { module: 'articles',           label: 'Articles',          icon: <NewspaperOutlinedIcon />,        to: ROUTES.articles_fe },
 
 ];
 
@@ -55,6 +55,15 @@ const adminListItems: MenuItem[] = [
         to: '',
         items: [
             { label: 'Events', icon: <WebStoriesOutlinedIcon />, to: ROUTES.servers_event_log },
+        ]
+    },
+    {
+        label: 'Articles',
+        icon: <NewspaperOutlinedIcon />,
+        to: '',
+        items: [
+            { label: 'Source', icon: <NewspaperOutlinedIcon />, to: ROUTES.articles_sources},
+            { label: 'List', icon: <NewspaperOutlinedIcon />, to: ROUTES.articles},
         ]
     }
 ]

@@ -17,7 +17,6 @@ import {
 } from "@mui/material";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import AdminPanelSettingsOutlinedIcon from "@mui/icons-material/AdminPanelSettingsOutlined";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import SendOutlinedIcon from "@mui/icons-material/SendOutlined";
 import RestoreOutlinedIcon from "@mui/icons-material/RestoreOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
@@ -381,15 +380,7 @@ export default function UserPage() {
                                         <Row label="ID" value={user.idUser ?? "—"} />
                                         <Row label="Full name" value={`${user.firstName} ${user.lastName}`} />
                                         <Row label="Username" value={user.username} />
-                                        <Row
-                                            label="Email"
-                                            value={
-                                                <Stack direction="row" spacing={1} alignItems="center">
-                                                    <EmailOutlinedIcon fontSize="small" />
-                                                    <Typography>{user.email}</Typography>
-                                                </Stack>
-                                            }
-                                        />
+                                        <Row label="Email" value={<Typography>{user.email}</Typography>}/>
                                         <Row label="Status" value={user.status} />
                                         <Row label="Admin" value={user.isAdmin ? "Yes" : "No"} />
                                         <Row label="Created at" value={formatMillis(user.createdAt)} />

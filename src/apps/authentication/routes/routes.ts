@@ -1,4 +1,4 @@
-import type {AppRoute} from "../../../types/app.route.ts";
+import type {AppRouteType} from "../../../types/app.route.type.ts";
 import SignInSide from "../pages/SignInSide.tsx";
 import SignIn from "../pages/SignIn.tsx";
 import SignUp from "../pages/SignUp.tsx";
@@ -16,7 +16,7 @@ export const AuthenticationRouting = {
     pathAuthenticationSignUp: () => AUTHENTICATION_ROUTES.signUp,
 }
 
-export const appRoutesAuthentication: AppRoute[] = [
+export const appRoutesAuthentication: AppRouteType[] = [
     {
         path: AUTHENTICATION_ROUTES.signIn,
         requiresAuth: false,

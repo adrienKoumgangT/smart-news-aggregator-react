@@ -1,4 +1,4 @@
-import type { AppRoute } from "../../../types/app.route.ts";
+import type { AppRouteType } from "../../../types/app.route.type.ts";
 import UsersDashboardPage from "../UsersDashboardPage.tsx";
 import UsersPage from "../UsersPage.tsx";
 import UserPage from "../UserPage.tsx";
@@ -24,7 +24,7 @@ export const UsersRouting = {
 }
 
 
-export const appRoutesUsers: AppRoute[] = [
+export const appRoutesUsers: AppRouteType[] = [
     {
         path: ROUTES_USERS.users,
         requiresAuth: true,

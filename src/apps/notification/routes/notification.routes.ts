@@ -1,4 +1,4 @@
-import type { AppRoute } from "../../../types/app.route.ts";
+import type { AppRouteType } from "../../../types/app.route.type.ts";
 import NotificationPage from "../NotificationPage.tsx";
 
 
@@ -12,7 +12,7 @@ export const NotificationRouting = {
 }
 
 
-export const appRoutesNotification: AppRoute[] = [
+export const appRoutesNotification: AppRouteType[] = [
 
     {
         path: ROUTES_NOTIFICATION.notification,

@@ -1,9 +1,9 @@
-import type { AppRoute } from "./types/app.route.ts";
+import type { AppRouteType } from "./types/app.route.type.ts";
 import { appRoutesNotification, ROUTES_NOTIFICATION } from "./apps/notification/routes/notification.routes.ts";
 import { appRoutesAuthentication, AUTHENTICATION_ROUTES } from "./apps/authentication/routes/routes.ts";
 import SettingsPage from "./apps/settings/SettingsPage.tsx";
 import { appRoutesHome, ROUTES_HOME } from "./apps/home/routes/routes.ts";
-import { appRoutesArticles, ROUTES_ARTICLES } from "./apps/article/routes/routes.ts";
+import { appRoutesArticles, ROUTES_ARTICLES } from "./apps/article/routes/article.routes.ts";
 import { appRoutesUsers, ROUTES_USERS } from "./apps/user/routes/user.routes.ts";
 import {appRouteServers, ROUTES_SERVER} from "./apps/server/routes/server.routes.ts";
 
@@ -38,7 +38,7 @@ export const ROUTES = {
 
 
 
-export const appRoutes: AppRoute[] = [
+export const appRoutes: AppRouteType[] = [
 
     // Authentication pages
     ...appRoutesAuthentication,
@@ -66,7 +66,7 @@ export const appRoutes: AppRoute[] = [
 ]
 
 
-export function getUnAuthRoutes(): AppRoute[] {
+export function getUnAuthRoutes(): AppRouteType[] {
     return appRoutes.filter(appRoute => !appRoute.requiresAuth);
 }
 

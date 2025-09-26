@@ -1,4 +1,4 @@
-import type { AppRoute } from "../../../types/app.route.ts";
+import type { AppRouteType } from "../../../types/app.route.type.ts";
 import HomePage from "../HomePage.tsx";
 
 
@@ -12,7 +12,7 @@ export const HomeRouting = {
 }
 
 
-export const appRoutesHome: AppRoute[] = [
+export const appRoutesHome: AppRouteType[] = [
 
     {
         path: ROUTES_HOME.home,

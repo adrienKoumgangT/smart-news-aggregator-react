@@ -1,4 +1,4 @@
-import type {AuthorView} from "../../../types/author.ts";
+import type {AuthorView} from "../../../types/author.type.ts";
 
 
 export interface NotificationData {

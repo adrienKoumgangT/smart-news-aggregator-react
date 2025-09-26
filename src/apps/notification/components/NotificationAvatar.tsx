@@ -1,5 +1,5 @@
 import Avatar from "@mui/material/Avatar";
-import type {AuthorView} from "../../../types/author.ts";
+import type {AuthorView} from "../../../types/author.type.ts";
 
 
 export default function NotificationAvatar(props: {author: AuthorView}) {
